@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Disease Detector</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e3f2fd, #f1f8e9);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin-top: 60px;
+            max-width: 600px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+        }
+        .image-preview {
+            margin-top: 15px;
+            max-height: 300px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <h2 class="mb-4">🩺 AI Skin Disease Detector</h2>
+    <p class="text-muted">Upload a clear skin image to get AI-powered diagnosis and downloadable report.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <input class="form-control" type="file" name="image" id="imageUpload" accept="image/*" required>
+        </div>
+        <div>
+            <img id="preview" class="image-preview img-fluid d-none" alt="Image Preview">
+        </div>
+        <button type="submit" class="btn btn-primary mt-3 w-100">🔍 Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="alert alert-info mt-4">
+            <h5>Prediction Result:</h5>
+            <p>{{ result }}</p>
+        </div>
+        <a href="{{ report_link }}" class="btn btn-success mt-2" target="_blank">📄 Download Report</a>
+    {% endif %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Image Preview Script -->
+<script>
+    document.getElementById("imageUpload").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("preview");
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove("d-none");
+        } else {
+            preview.classList.add("d-none");
+        }
+    });
+</script>
+
+</body>
+</html>
